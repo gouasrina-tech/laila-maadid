@@ -1,0 +1,41 @@
+{
+  "name": "laila-maadid",
+  "productName": "ليلة المعاضيد",
+  "version": "1.0.0",
+  "description": "لعبة رعب ليلة المعاضيد",
+  "author": "Laila Maadid",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.laila.maadid",
+    "productName": "ليلة المعاضيد",
+    "files": [
+      "main.js",
+      "game/**",
+      "build/icon.ico"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "ليلة المعاضيد",
+      "artifactName": "LailaMaadid-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "three": "^0.128.0"
+  }
+}
